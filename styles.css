@@ -234,14 +234,14 @@ body {
 }
 
 .task-button-row .action-icon.add-task-plus {
-  color: #a66e80;
+  color: #c18fa0;
   font-size: 38px;
   font-weight: 400;
   line-height: 1;
 }
 
 .task-button-row .action-icon.quick-note-icon {
-  color: #d99bad;
+  color: #c18fa0;
   font-size: 30px;
   line-height: 1;
 }
