@@ -273,16 +273,20 @@ formSection.className = "add-task-section";
 
 formSection.innerHTML = `
   <div class="task-button-row">
-    <button type="button" id="show-task-form" class="add-task-button">
-      <span class="add-task-plus">+</span>
-      Add a task
-    </button>
+  <button type="button" id="show-task-form" class="action-button">
+    <span class="action-icon add-task-plus">+</span>
+    <span class="action-text">
+      <strong>Add a task</strong>
+    </span>
+  </button>
 
-    <button type="button" id="quick-note-button" class="quick-note-button">
-      <span class="quick-note-icon">♥</span>
-Quick Note
-    </button>
-  </div>
+  <button type="button" id="quick-note-button" class="action-button">
+    <span class="action-icon quick-note-icon">♥</span>
+    <span class="action-text">
+      <strong>Quick Note</strong>
+    </span>
+  </button>
+</div>
 
   <form id="task-form" class="task-form" hidden>
     <label for="task-title">What would you like to remember?</label>
