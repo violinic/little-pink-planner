@@ -519,3 +519,17 @@ body {
     margin: 12px auto 0;
   }
 }
+
+/* Mascots-only header */
+.mascot-only-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 20px;
+}
+
+.mascot-only-header .mascot-image {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
