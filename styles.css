@@ -1069,3 +1069,20 @@ body {
   box-shadow: 0 2px 5px rgba(166, 110, 128, 0.06);
   transform: none;
 }
+
+.quick-note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #f4dce3;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  margin-right: 9px;
+  vertical-align: middle;
+  box-shadow: 0 2px 5px rgba(166, 110, 128, 0.06);
+}
