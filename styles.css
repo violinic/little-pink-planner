@@ -1156,3 +1156,44 @@ body {
     z-index: 1;
   }
 }
+
+/* Subtle expandable cloud options */
+.cloud-options {
+  width: 100%;
+  margin: 18px auto 25px;
+  text-align: center;
+}
+
+.cloud-options-toggle {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: rgba(255, 250, 252, 0.7);
+  color: #b78393;
+  padding: 8px 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cloud-options-toggle span {
+  display: inline-block;
+  margin-left: 5px;
+  transition: transform 0.2s ease;
+}
+
+.cloud-options-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cloud-options-buttons[hidden] {
+  display: none;
+}
+
+.cloud-options-buttons .backup-button {
+  max-width: 280px;
+  margin: 0;
+}
