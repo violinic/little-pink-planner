@@ -414,6 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
     selectedDateTasks.appendChild(addButton);
   }
 
+if (previousMonthButton && nextMonthButton) {
   previousMonthButton.addEventListener("click", () => {
     calendarDate.setMonth(calendarDate.getMonth() - 1);
     renderCalendar();
@@ -423,6 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
     calendarDate.setMonth(calendarDate.getMonth() + 1);
     renderCalendar();
   });
+}
   
   // Brain Dump - automatic notes saving
   const notesSection = document.getElementById("notes");
