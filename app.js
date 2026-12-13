@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const today = new Date().toLocaleDateString("en-CA");
 
+  let editingTaskId = null;
+
   const saveTasks = () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
   };
@@ -28,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </button>
 
     <form id="task-form" class="task-form" hidden>
-      <h2>Add a little task ♡</h2>
+      <h2 id="form-heading">Add a little task ♡</h2>
 
       <label for="task-title">What would you like to remember?</label>
       <input
@@ -64,20 +66,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const typeInput = document.getElementById("task-type");
   const dateInput = document.getElementById("task-date");
   const dateField = document.getElementById("due-date-field");
-
+  const formHeading = document.getElementById("form-heading");
+  const saveButton = form.querySelector(".save-button");
   const showButton = document.getElementById("show-task-form");
 
+  function closeForm() {
+    form.reset();
+    editingTaskId = null;
+    formHeading.textContent = "Add a little task ♡";
+    saveButton.textContent = "Save task ♡";
+    dateField.hidden = false;
+    form.hidden = true;
+    showButton.hidden = false;
+  }
+
   showButton.addEventListener("click", () => {
+    editingTaskId = null;
+    form.reset();
+    formHeading.textContent = "Add a little task ♡";
+    saveButton.textContent = "Save task ♡";
+    dateField.hidden = false;
     form.hidden = false;
     showButton.hidden = true;
     titleInput.focus();
   });
 
-  document.getElementById("cancel-task").addEventListener("click", () => {
-    form.reset();
-    form.hidden = true;
-    showButton.hidden = false;
-  });
+  document.getElementById("cancel-task").addEventListener("click", closeForm);
 
   typeInput.addEventListener("change", () => {
     dateField.hidden = typeInput.value === "long";
@@ -89,23 +103,54 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = titleInput.value.trim();
     if (!title) return;
 
-    tasks.push({
-      id: crypto.randomUUID(),
-      title,
-      type: typeInput.value,
-      dueDate: typeInput.value === "short"
-        ? (dateInput.value || today)
-        : "",
-      completed: false,
-      createdAt: new Date().toISOString()
-    });
+    const type = typeInput.value;
+    const dueDate = type === "short"
+      ? (dateInput.value || today)
+      : "";
+
+    if (editingTaskId) {
+      const task = tasks.find(task => task.id === editingTaskId);
+
+      if (task) {
+        task.title = title;
+        task.type = type;
+        task.dueDate = dueDate;
+      }
+    } else {
+      tasks.push({
+        id: crypto.randomUUID(),
+        title,
+        type,
+        dueDate,
+        completed: false,
+        createdAt: new Date().toISOString()
+      });
+    }
 
     saveTasks();
-    form.reset();
-    form.hidden = true;
-    showButton.hidden = false;
+    closeForm();
     renderTasks();
   });
+
+  // Open the form to edit an existing task
+  function editTask(task) {
+    editingTaskId = task.id;
+
+    titleInput.value = task.title;
+    typeInput.value = task.type;
+    dateInput.value = task.dueDate || "";
+
+    dateField.hidden = task.type === "long";
+
+    formHeading.textContent = "Edit your little task ♡";
+    saveButton.textContent = "Save changes ♡";
+
+    form.hidden = false;
+    showButton.hidden = true;
+
+    titleInput.focus();
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   // Render task lists
   function renderTasks() {
@@ -178,28 +223,47 @@ document.addEventListener("DOMContentLoaded", () => {
         info.appendChild(date);
       }
 
-      const action = document.createElement("button");
-      action.className = "task-action";
+      const actions = document.createElement("div");
+      actions.className = "task-actions";
 
       if (isHistory) {
-        action.textContent = "Restore ↶";
-        action.addEventListener("click", () => {
+        const restoreButton = document.createElement("button");
+        restoreButton.className = "task-action";
+        restoreButton.textContent = "Restore ↶";
+
+        restoreButton.addEventListener("click", () => {
           task.completed = false;
           saveTasks();
           renderTasks();
         });
+
+        actions.appendChild(restoreButton);
       } else {
-        action.textContent = "♡";
-        action.setAttribute("aria-label", "Complete task");
-        action.addEventListener("click", () => {
+        const editButton = document.createElement("button");
+        editButton.className = "task-edit-action";
+        editButton.textContent = "Edit";
+        editButton.setAttribute("aria-label", "Edit task");
+
+        editButton.addEventListener("click", () => {
+          editTask(task);
+        });
+
+        const completeButton = document.createElement("button");
+        completeButton.className = "task-action";
+        completeButton.textContent = "♡";
+        completeButton.setAttribute("aria-label", "Complete task");
+
+        completeButton.addEventListener("click", () => {
           task.completed = true;
           task.completedAt = new Date().toISOString();
           saveTasks();
           renderTasks();
         });
+
+        actions.append(editButton, completeButton);
       }
 
-      card.append(info, action);
+      card.append(info, actions);
       container.appendChild(card);
     });
   }
