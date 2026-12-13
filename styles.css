@@ -200,6 +200,8 @@ background: transparent;
   gap: 38px;
   width: 100%;
   margin: 8px auto 20px;
+  position: relative;
+  isolation: isolate;
 }
 
 .task-button-row .action-button {
@@ -1196,4 +1198,17 @@ body {
 .cloud-options-buttons .backup-button {
   max-width: 280px;
   margin: 0;
+}
+
+/* Decorative pawprints and petals around action buttons */
+.task-button-row::before {
+  content: "";
+  position: absolute;
+  inset: -10px -15px;
+  background-image: url("paws.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  z-index: -1;
+  pointer-events: none;
 }
