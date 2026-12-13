@@ -589,6 +589,7 @@ completeButton.addEventListener("click", () => {
       notesSection.appendChild(notesContainer);
     }
 
+
 notesArea.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     event.preventDefault();
@@ -601,16 +602,16 @@ notesArea.addEventListener("keydown", (event) => {
     notesArea.dispatchEvent(new Event("input", { bubbles: true }));
   }
 });
-      try {
-        localStorage.setItem(notesStorageKey, notesArea.value);
-       syncToCloud();
-        saveStatus.textContent = "Saved ♡";
-      } catch {
-        saveStatus.textContent = "Couldn't save notes. Please check your browser storage.";
-      }
-    });
-  }
 
+notesArea.addEventListener("input", () => {
+  try {
+    localStorage.setItem(notesStorageKey, notesArea.value);
+    syncToCloud();
+    saveStatus.textContent = "Saved ♡";
+  } catch {
+    saveStatus.textContent = "Couldn't save notes. Please check your browser storage.";
+  }
+});
 
   // Monthly calendar
   const calendarGrid = document.getElementById("calendar-grid");
