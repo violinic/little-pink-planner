@@ -627,13 +627,6 @@ body {
   font-weight: 700;
 }
 
-.calendar-day.has-tasks::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #d78ba4;
-}
 
 .selected-date-tasks {
   margin-top: 20px;
