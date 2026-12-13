@@ -496,3 +496,19 @@ body {
     font-size: 19px;
   }
 }
+
+/* Vi Notes little planner friends */
+.mascot-image {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .mascot-image {
+    width: min(100%, 230px);
+    margin: 12px auto 0;
+  }
+}
