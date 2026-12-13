@@ -613,6 +613,8 @@ notesArea.addEventListener("input", () => {
   }
 });
 
+  }
+  
   // Monthly calendar
   const calendarGrid = document.getElementById("calendar-grid");
   const calendarMonthLabel = document.getElementById("calendar-month");
