@@ -581,7 +581,19 @@ dateInput.value = selectedDate;
       }) + " ♡";
   }
 
+  // Check for an existing signed-in session
+  async function checkSignedInUser() {
+    const { data, error } = await supabaseClient.auth.getSession();
 
+    if (error) {
+      console.error("Couldn't check sign-in status:", error);
+      return;
+    }
+
+    if (data.session) {
+      authMessage.textContent = "You're signed in! ♡";
+    }
+  }
 
   // Vi Notes account sign-in and registration
   const authForm = document.getElementById("auth-form");
