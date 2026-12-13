@@ -488,6 +488,7 @@ if (lists.history) {
         restoreButton.textContent = "Restore ↶";
 
 restoreButton.addEventListener("click", () => {
+  alert("Restore button clicked!");
   task.completed = false;
   delete task.completedAt;
   saveTasks();
