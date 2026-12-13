@@ -267,40 +267,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // Add task form
-  const formSection = document.createElement("section");
-  formSection.className = "add-task-section";
+// Add task form
+const formSection = document.createElement("section");
+formSection.className = "add-task-section";
 
-<div class="task-button-row">
-  <button type="button" id="show-task-form" class="add-task-button">
-    <span class="add-task-plus">+</span>
-    Add a task
-  </button>
+formSection.innerHTML = `
+  <div class="task-button-row">
+    <button type="button" id="show-task-form" class="add-task-button">
+      <span class="add-task-plus">+</span>
+      Add a task
+    </button>
 
-  <button type="button" id="quick-note-button" class="quick-note-button">
-    ♡ Quick Note
-  </button>
-</div>
+    <button type="button" id="quick-note-button" class="quick-note-button">
+      ♡ Quick Note
+    </button>
+  </div>
 
-<form id="task-form" class="task-form" hidden>
-      <label for="task-title">What would you like to remember?</label>
-      <input id="task-title" type="text"
-        placeholder="Write your task here..."
-        required maxlength="150">
+  <form id="task-form" class="task-form" hidden>
+    <label for="task-title">What would you like to remember?</label>
+    <input id="task-title" type="text"
+      placeholder="Write your task here..."
+      required maxlength="150">
 
-      <div id="due-date-field">
-        <label for="task-date">When is it coming up?</label>
-        <input id="task-date" type="date">
-      </div>
+    <div id="due-date-field">
+      <label for="task-date">When is it coming up?</label>
+      <input id="task-date" type="date">
+    </div>
 
-      <div class="form-buttons">
-        <button type="submit" class="save-button">Save task ♡</button>
-        <button type="button" id="cancel-task" class="cancel-button">Cancel</button>
-      </div>
-    </form>
-  `;
+    <div class="form-buttons">
+      <button type="submit" class="save-button">Save task ♡</button>
+      <button type="button" id="cancel-task" class="cancel-button">Cancel</button>
+    </div>
+  </form>
+`;
 
-  main.prepend(formSection);
+main.prepend(formSection);
 
 
   const form = document.getElementById("task-form");
