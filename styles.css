@@ -993,11 +993,14 @@ body {
 }
 
 #today-button span {
+  display: inline-flex;
+  align-items: center;
   color: #d99bad;
   font-size: 19px;
   font-weight: 900;
   line-height: 1;
   -webkit-text-stroke: 0.5px #d99bad;
+  transform: translateY(1px);
 }
 
 #today-button:hover {
