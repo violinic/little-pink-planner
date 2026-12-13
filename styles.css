@@ -348,3 +348,24 @@ body {
 .task-edit-action:active {
   transform: scale(0.97);
 }
+
+
+.task-delete-action {
+  border: 1px solid #ead5da;
+  border-radius: 50px;
+  background: #fff8fa;
+  color: #b68c98;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.task-delete-action:hover {
+  background: #fbe8ed;
+  color: #a45e73;
+}
+
+.task-delete-action:active {
+  transform: scale(0.97);
+}
