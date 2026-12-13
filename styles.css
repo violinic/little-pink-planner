@@ -811,16 +811,16 @@ body {
   }
 }
 
-/* Add a task button - matching cloud buttons */
+/* Add a task button */
 .add-task-button {
   display: block;
   width: 100%;
-  max-width: 340px;
+  max-width: 280px;
   margin: 12px auto;
-  padding: 15px 20px;
+  padding: 11px 16px;
 
   border: 1px solid #f0d5df;
-  border-radius: 18px;
+  border-radius: 16px;
 
   background: linear-gradient(145deg, #fffdfd, #fff0f4);
   color: #a66e80;
