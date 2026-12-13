@@ -486,7 +486,8 @@ if (lists.history) {
       if (isHistory) {
         const restoreButton = document.createElement("button");
         restoreButton.className = "task-action";
-        restoreButton.textContent = "Restore ↶";
+        restoreButton.textContent = "↶";
+        restoreButton.setAttribute("aria-label", "Restore task");
 
 restoreButton.addEventListener("click", () => {
   task.completed = false;
