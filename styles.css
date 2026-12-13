@@ -195,39 +195,60 @@ body {
 .task-button-row {
   display: flex;
   justify-content: center;
-  align-items: stretch;
-  gap: 12px;
+  align-items: center;
+  gap: 24px;
   width: 100%;
-  margin: 12px auto;
+  margin: 16px auto;
 }
 
-.task-button-row .add-task-button,
-.task-button-row .quick-note-button {
-  flex: 1;
+.task-button-row .action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 0 1 auto;
   min-width: 0;
-  max-width: 170px;
-  margin: 0;
-  padding: 11px 8px;
-  border: 1px solid #f0d5df;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #fffdfd, #fff0f4);
+  padding: 8px 4px;
+  border: none;
+  background: transparent;
   color: #a66e80;
-  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(166, 110, 128, 0.08);
-}
-
-.task-button-row .quick-note-button {
   cursor: pointer;
-  background: linear-gradient(145deg, #fffdfd, #fff0f4);
-  border-color: #f0d5df;
-  color: #a66e80;
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(166, 110, 128, 0.08);
-}
 }
 
-.task-button-row button:active {
+.action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f4dce3;
+  box-shadow: 0 2px 6px rgba(166, 110, 128, 0.08);
+}
+
+.action-icon.add-task-plus {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.action-icon.quick-note-icon {
+  color: #ffffff;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.action-text strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.task-button-row .action-button:active {
   transform: scale(0.97);
 }
 
