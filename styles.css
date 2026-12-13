@@ -755,4 +755,10 @@ body {
   color: #e05270;
   font-size: 10px;
   line-height: 1;
+
+  .calendar-day .calendar-heart {
+  color: #e05270 !important;
+  -webkit-text-fill-color: #e05270 !important;
+  font-size: 11px;
+}
 }
