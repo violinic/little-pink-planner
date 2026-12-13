@@ -123,6 +123,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
   main.appendChild(backupButton);
 
+  
+  // First-time cloud transfer from this device
+  const transferButton = document.createElement("button");
+  transferButton.type = "button";
+  transferButton.textContent = "Sync this iPhone to the cloud ♡";
+  transferButton.className = "backup-button";
+
+  transferButton.addEventListener("click", async () => {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+      alert("Please sign in before transferring your data. ♡");
+      return;
+    }
+
+    const localTasks = JSON.parse(
+      localStorage.getItem("vi-notes-tasks") || "[]"
+    );
+    const localNotes =
+      localStorage.getItem("vi-notes-brain-dump") || "";
+
+    if (localTasks.length === 0 && !localNotes.trim()) {
+      alert("No existing tasks or notes were found on this device. Nothing was uploaded.");
+      return;
+    }
+
+    const result = await loadFromCloud(
+      sessionData.session.user.id
+    );
+
+    if (result.error) {
+      alert("We couldn't check the cloud safely. Nothing was uploaded.");
+      return;
+    }
+
+    if (result.data) {
+      alert("Cloud data already exists. Nothing was overwritten. ♡");
+      return;
+    }
+
+    if (!confirm(
+      "Upload the tasks and Brain Dump currently saved on this iPhone to your Vi Notes cloud account?"
+    )) {
+      return;
+    }
+
+    const saved = await saveToCloud(sessionData.session.user.id);
+
+    alert(
+      saved
+        ? "Your iPhone data has been safely uploaded! ♡"
+        : "The upload didn't complete. Your original data is still on this iPhone."
+    );
+  });
+
+  main.appendChild(transferButton);
+
+
   // Add task form
   const formSection = document.createElement("section");
   formSection.className = "add-task-section";
