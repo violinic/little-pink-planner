@@ -223,11 +223,15 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 64x;
+  width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #f4dce3;
-  box-shadow: 0 2px 6px rgba(166, 110, 128, 0.08);
+  background: linear-gradient(145deg, #fffafd, #f3dce4);
+  border: 1px solid #efd4dd;
+  box-shadow:
+    0 4px 10px rgba(166, 110, 128, 0.10),
+    inset 0 1px 3px rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .action-icon.add-task-plus {
