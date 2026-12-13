@@ -23,11 +23,24 @@
 
     <main>
 
-      <section class="greeting-card">
-        <p class="section-eyebrow">YOUR LITTLE CORNER</p>
-        <h2 id="current-date">Today is a new day ♡</h2>
-        <p>Take a breath. You've got this.</p>
-      </section>
+<section class="calendar-section" id="calendar">
+  <div class="calendar-heading">
+    <p class="section-eyebrow">YOUR MONTH AT A GLANCE</p>
+    <div class="calendar-month-navigation">
+      <button type="button" id="previous-month" aria-label="Previous month">‹</button>
+      <h2 id="calendar-month">December 2026</h2>
+      <button type="button" id="next-month" aria-label="Next month">›</button>
+    </div>
+  </div>
+
+  <div class="calendar-grid" id="calendar-grid">
+    <!-- Calendar dates will appear here -->
+  </div>
+
+  <div class="selected-date-tasks" id="selected-date-tasks">
+    <!-- Selected date tasks will appear here -->
+  </div>
+</section>
 
       <section class="planner-section" id="today">
         <div class="section-heading">
