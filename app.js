@@ -106,12 +106,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tasks = result.data.tasks || [];
     localStorage.setItem("vi-notes-tasks", JSON.stringify(tasks));
-    localStorage.setItem("vi-notes-brain-dump", result.data.notes || "");
-    
+      const restoredNotes = result.data.notes
+      ? (result.data.notes.startsWith("♥ ") ? result.data.notes : "♥ " + result.data.notes)
+      : "♥ ";
+
+    localStorage.setItem("vi-notes-brain-dump", restoredNotes);
+
     const notesArea = document.querySelector(".brain-dump-input");
 
     if (notesArea) {
-      notesArea.value = result.data.notes || "";
+      notesArea.value = restoredNotes;
     }
 
     renderTasks();
