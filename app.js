@@ -57,7 +57,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // Check for existing Vi Notes data in Supabase
+
+  // Download Vi Notes data from Supabase
   async function loadFromCloud(userId) {
     const { data, error } = await supabaseClient
       .from("vi_notes_data")
@@ -67,13 +68,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (error) {
       console.error("Couldn't load Vi Notes from the cloud:", error);
-      return { error: true };
+      return { data: null, error: true };
     }
 
     return { data, error: false };
   }
 
 
+  // Restore Vi Notes data from the cloud
+  async function restoreFromCloud(userId) {
+    const result = await loadFromCloud(userId);
+
+    if (result.error || !result.data) {
+      console.error("No cloud data could be restored.");
+      return false;
+    }
+
+    tasks = result.data.tasks || [];
+    localStorage.setItem("vi-notes-tasks", JSON.stringify(tasks));
+    localStorage.setItem("vi-notes-brain-dump", result.data.notes || "");
+
+    renderTasks();
+
+    return true;
+  }
 
 
   // Safely transfer local Vi Notes data on first sign-in
@@ -180,6 +198,42 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   main.appendChild(transferButton);
+
+  
+  // Restore cloud data onto this device
+  const restoreButton = document.createElement("button");
+  restoreButton.type = "button";
+  restoreButton.textContent = "Restore my cloud data ♡";
+  restoreButton.className = "backup-button";
+
+  restoreButton.addEventListener("click", async () => {
+    const { data: sessionData, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error || !sessionData.session) {
+      alert("Please sign in first. ♡");
+      return;
+    }
+
+    if (!confirm(
+      "This will replace the tasks and Brain Dump saved on this device with your cloud copy. Continue?"
+    )) {
+      return;
+    }
+
+    const restored = await restoreFromCloud(
+      sessionData.session.user.id
+    );
+
+    if (restored) {
+      alert("Your cloud data has been restored! ♡");
+      location.reload();
+    } else {
+      alert("We couldn't restore your cloud data. Nothing was changed.");
+    }
+  });
+
+  main.appendChild(restoreButton);
 
 
   // Add task form
