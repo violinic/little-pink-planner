@@ -489,6 +489,8 @@ if (lists.history) {
 
 restoreButton.addEventListener("click", () => {
   alert("Restore button clicked!");
+  alert("Task completed status before restore: " + task.completed);
+
   task.completed = false;
   delete task.completedAt;
   saveTasks();
