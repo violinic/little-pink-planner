@@ -309,7 +309,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeForm() {
     form.reset();
     editingTaskId = null;
-    formHeading.textContent = "Add a little task ♡";
     saveButton.textContent = "Save task ♡";
     dateField.hidden = false;
     form.hidden = true;
