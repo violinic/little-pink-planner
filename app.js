@@ -497,6 +497,7 @@ alert("Task completed status after restore: " + task.completed);
 delete task.completedAt;
 saveTasks();
 alert("Task saved!");
+alert("Refreshing task lists!");
 
 renderTasks();
 });
