@@ -24,7 +24,7 @@ body {
   margin: 0;
   background:
     radial-gradient(ellipse at 10% 10%, #fffafd 0%, transparent 45%),
-    linear-gradient(145deg, #fff5f7, #fcebf0);
+    linear-gradient(180deg, #fff5f7 0%, #fcebf0 100%);
   color: var(--brown);
   font-family: Georgia, "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;
