@@ -749,3 +749,10 @@ body {
 .backup-button:active {
   transform: scale(0.97);
 }
+
+/* Red hearts on calendar days with tasks */
+.calendar-heart {
+  color: #e05270;
+  font-size: 10px;
+  line-height: 1;
+}
