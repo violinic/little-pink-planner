@@ -276,7 +276,6 @@ document.addEventListener("DOMContentLoaded", () => {
     </button>
 
     <form id="task-form" class="task-form" hidden>
-      <h2 id="form-heading">Add a task ♡</h2>
 
       <label for="task-title">What would you like to remember?</label>
       <input id="task-title" type="text"
