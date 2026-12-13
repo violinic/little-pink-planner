@@ -56,6 +56,45 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+
+  // Check for existing Vi Notes data in Supabase
+  async function loadFromCloud(userId) {
+    const { data, error } = await supabaseClient
+      .from("vi_notes_data")
+      .select("tasks, notes")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Couldn't load Vi Notes from the cloud:", error);
+      return { error: true };
+    }
+
+    return { data, error: false };
+  }
+
+
+
+
+  // Safely transfer local Vi Notes data on first sign-in
+  async function syncInitialData(userId) {
+    const result = await loadFromCloud(userId);
+
+    if (result.error) {
+      console.error("Cloud check failed. No transfer performed.");
+      return false;
+    }
+
+    if (result.data) {
+      console.log("Cloud data already exists. Local data was not uploaded.");
+      return true;
+    }
+
+    return await saveToCloud(userId);
+  }
+
+  
+
     // Backup Vi Notes data
   const backupButton = document.createElement("button");
   backupButton.type = "button";
