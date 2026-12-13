@@ -422,10 +422,21 @@ const goals = active.filter(
   task => !task.dueDate || task.dueDate > cutoff
 );
 
-    renderGroup(lists.today, todayTasks, "Nothing on today's list just yet. ♡");
-    renderGroup(lists.upcoming, upcomingTasks, "No upcoming tasks. Enjoy the breathing room! ♡");
-    renderGroup(lists.goals, goals, "Nothing on the horizon just yet. ♡");
-    renderGroup(lists.history, completed, "Your completed tasks will be here. ♡", true);
+    if (lists.today) {
+      renderGroup(lists.today, todayTasks, "Nothing on today's list just yet. ♡");
+    }
+
+    if (lists.upcoming) {
+      renderGroup(lists.upcoming, upcomingTasks, "No upcoming tasks. Enjoy the breathing room! ♡");
+    }
+
+    if (lists.goals) {
+      renderGroup(lists.goals, goals, "Nothing on the horizon just yet. ♡");
+    }
+
+    if (lists.history) {
+      renderGroup(lists.history, completed, "Your completed tasks will be here. ♡", true);
+    }
 
     renderCalendar();
   }
