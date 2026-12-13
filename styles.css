@@ -251,7 +251,7 @@ background: transparent;
   display: block;
   font-size: 15px;
   font-weight: 500;
-  color: #b78393;
+  color: #d99bad;
   letter-spacing: 0.2px;
   white-space: nowrap;
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
@@ -801,7 +801,7 @@ body {
   border-radius: 18px;
 
   background: linear-gradient(145deg, #fffdfd, #fff0f4);
-  color: #a66e80;
+  color: #d99bad;
 
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 14px;
