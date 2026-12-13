@@ -320,3 +320,31 @@ body {
   text-align: center;
   font-style: italic;
 }
+
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.task-edit-action {
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: #fffdfc;
+  color: #a47c89;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.task-edit-action:hover {
+  background: #fff3f6;
+  color: var(--rose);
+}
+
+.task-edit-action:active {
+  transform: scale(0.97);
+}
