@@ -270,10 +270,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const formSection = document.createElement("section");
   formSection.className = "add-task-section";
 
-  formSection.innerHTML = `
-    <button type="button" id="show-task-form" class="add-task-button">
-      + Add a task ♡
-    </button>
+formSection.innerHTML = `
+  <button type="button" id="show-task-form" class="add-task-button">
+    <span class="add-task-plus">+</span>
+    Add a task ♡
+  </button>
+`;
 
     <form id="task-form" class="task-form" hidden>
 
