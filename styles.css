@@ -950,3 +950,26 @@ body {
   cursor: pointer;
   opacity: 0.7;
 }
+
+/* Date field with a custom calendar icon */
+.date-input-wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.date-input-wrapper #task-date {
+  width: 100%;
+  padding-right: 40px;
+  box-sizing: border-box;
+}
+
+.date-calendar-icon {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c77d96;
+  font-size: 19px;
+  pointer-events: none;
+}
