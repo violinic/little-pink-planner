@@ -219,6 +219,12 @@ body {
 
 .task-button-row .quick-note-button {
   cursor: pointer;
+  background: #fffafd;
+  border-color: #f4dce3;
+  color: #a66e80;
+  font-weight: 500;
+  box-shadow: 0 2px 5px rgba(166, 110, 128, 0.06);
+}
 }
 
 .task-button-row button:active {
@@ -1052,12 +1058,14 @@ body {
   width: 27px;
   height: 27px;
   border-radius: 50%;
-  background: #e8b7c4;
+  background: #f4dce3;
   color: #ffffff;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 500;
   line-height: 1;
+  padding: 0;
   margin-right: 9px;
   vertical-align: middle;
-  box-shadow: 0 2px 5px rgba(166, 110, 128, 0.12);
+  box-shadow: 0 2px 5px rgba(166, 110, 128, 0.06);
+  transform: none;
 }
