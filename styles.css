@@ -958,8 +958,8 @@ body {
     padding-left: 12px;
     padding-right: 12px;
     text-align: left;
-    -webkit-appearance: none;
-    appearance: none;
+    -webkit-appearance: auto;
+    appearance: auto;
   }
 
   #task-date::-webkit-date-and-time-value {
