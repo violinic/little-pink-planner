@@ -909,3 +909,24 @@ body {
 .cancel-button:active {
   transform: scale(0.97);
 }
+
+.form-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-buttons .save-button {
+  flex: 2;
+  width: auto;
+  max-width: none;
+  margin: 12px 0;
+}
+
+.form-buttons .cancel-button {
+  flex: 1;
+  width: auto;
+  max-width: none;
+  margin: 12px 0;
+  padding: 15px 10px;
+}
