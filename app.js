@@ -25,11 +25,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   formSection.innerHTML = `
     <button type="button" id="show-task-form" class="add-task-button">
-      + Add a little task ♡
+      + Add a task ♡
     </button>
 
     <form id="task-form" class="task-form" hidden>
-      <h2 id="form-heading">Add a little task ♡</h2>
+      <h2 id="form-heading">Add a task ♡</h2>
 
       <label for="task-title">What would you like to remember?</label>
       <input id="task-title" type="text"
@@ -37,8 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
         required maxlength="150">
 
       <div id="due-date-field">
-        <label for="task-date">Due date</label>
-        <input id="task-date" type="date">
+<label for="task-date">When is it coming up?</label>
+<input id="task-date" type="date">
       </div>
 
       <div class="form-buttons">
@@ -121,7 +121,7 @@ const type = dueDate ? "short" : "long";
 dateInput.value = task.dueDate || "";
 dateField.hidden = false;
 
-    formHeading.textContent = "Edit your little task ♡";
+    formHeading.textContent = "Edit your task ♡";
     saveButton.textContent = "Save changes ♡";
     form.hidden = false;
     showButton.hidden = true;
@@ -179,7 +179,7 @@ const goals = active.filter(
 
     renderGroup(lists.today, todayTasks, "Nothing on today's list just yet. ♡");
     renderGroup(lists.upcoming, upcomingTasks, "No upcoming tasks. Enjoy the breathing room! ♡");
-    renderGroup(lists.goals, goals, "Your dreams are waiting to be added. ♡");
+    renderGroup(lists.goals, goals, "Nothing on the horizon just yet. ♡");
     renderGroup(lists.history, completed, "Your completed tasks will be here. ♡", true);
 
     renderCalendar();
