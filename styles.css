@@ -519,3 +519,63 @@ body {
     margin: 12px auto 0;
   }
 }
+
+/* Mascot decorative frame */
+.mascot-frame {
+  position: relative;
+  width: 220px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mascot-image {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+
+.mascot-decoration {
+  position: absolute;
+  z-index: 2;
+  color: #d98ca5;
+  pointer-events: none;
+}
+
+.decoration-heart {
+  top: 12%;
+  left: -8px;
+  font-size: 25px;
+  transform: rotate(-15deg);
+}
+
+.decoration-bow {
+  top: -12px;
+  right: 12px;
+  font-size: 25px;
+  transform: rotate(12deg);
+}
+
+.decoration-sparkle {
+  top: 38%;
+  right: -8px;
+  font-size: 24px;
+}
+
+@media (max-width: 600px) {
+  .mascot-frame {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .decoration-heart {
+    left: 4%;
+  }
+
+  .decoration-sparkle {
+    right: 4%;
+  }
+
+  .decoration-bow {
+    right: 12%;
+  }
+}
