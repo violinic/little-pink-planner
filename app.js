@@ -279,9 +279,13 @@ document.addEventListener("DOMContentLoaded", () => {
         placeholder="Write your task here..."
         required maxlength="150">
 
-      <div id="due-date-field">
-<label for="task-date">When is it coming up?</label>
-<input id="task-date" type="date">
+<div id="due-date-field">
+  <label for="task-date">When is it coming up?</label>
+  <div class="date-input-wrapper">
+    <input id="task-date" type="date">
+    <span class="date-calendar-icon">♡</span>
+  </div>
+</div>
       </div>
 
       <div class="form-buttons">
