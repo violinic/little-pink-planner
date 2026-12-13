@@ -145,6 +145,62 @@ const type = dueDate ? "short" : "long";
 
     saveTasks();
     closeForm();
+    
+  // Vi Notes account sign-in and registration
+  const authForm = document.getElementById("auth-form");
+  const signupButton = document.getElementById("signup-button");
+  const authMessage = document.getElementById("auth-message");
+
+  authForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("auth-email").value.trim();
+    const password = document.getElementById("auth-password").value;
+
+    authMessage.textContent = "Signing in... ♡";
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      authMessage.textContent = error.message;
+    } else {
+      authMessage.textContent = "You're signed in! ♡";
+    }
+  });
+
+  signupButton.addEventListener("click", async () => {
+    const email = document.getElementById("auth-email").value.trim();
+    const password = document.getElementById("auth-password").value;
+
+    if (!email || !password) {
+      authMessage.textContent = "Please enter your email and password first. ♡";
+      return;
+    }
+
+    if (password.length < 8) {
+      authMessage.textContent = "Please use a password with at least 8 characters.";
+      return;
+    }
+
+    authMessage.textContent = "Creating your account... ♡";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password
+    });
+
+    if (error) {
+      authMessage.textContent = error.message;
+    } else if (data.session) {
+      authMessage.textContent = "Your account is ready! ♡";
+    } else {
+      authMessage.textContent = "Check your email for a confirmation link! ♡";
+    }
+  });
+
     renderTasks();
   });
 
