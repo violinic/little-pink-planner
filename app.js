@@ -646,10 +646,12 @@ const goals = active.filter(
       if (dayTasks.length > 0) {
         dayButton.classList.add("has-tasks");
 
-        const heart = document.createElement("span");
-        heart.className = "calendar-heart";
-        heart.textContent = "♥";
-        dayButton.appendChild(heart);
+const heart = document.createElement("span");
+heart.className = "calendar-heart";
+heart.textContent = "♥";
+dayButton.appendChild(heart);
+
+dayButton.classList.add("heart-background");
       }
 
       dayButton.addEventListener("click", () => {
