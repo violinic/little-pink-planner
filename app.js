@@ -423,11 +423,11 @@ const goals = active.filter(
 );
 
     if (lists.today) {
-      renderGroup(lists.today, todayTasks, "Nothing on today's list just yet. ♡");
+      renderGroup(lists.today, todayTasks, "Nothing on today's list. ♡");
     }
 
     if (lists.upcoming) {
-      renderGroup(lists.upcoming, upcomingTasks, "No upcoming tasks. Enjoy the breathing room! ♡");
+      renderGroup(lists.upcoming, upcomingTasks, "No upcoming tasks. ♡");
     }
 
     if (lists.goals) {
