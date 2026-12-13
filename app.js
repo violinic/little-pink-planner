@@ -19,6 +19,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const main = document.querySelector("main");
 
+    // Supabase connection
+  const supabaseClient = window.supabase.createClient(
+    "https://hfhatlyecajhbmegtybp.supabase.co",
+    "sb_publishable_hNHmCUGziqklzuLWUfXgxw_JAU0gv8X"
+  );
+
     // Backup Vi Notes data
   const backupButton = document.createElement("button");
   backupButton.type = "button";
