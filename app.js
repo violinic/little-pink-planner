@@ -568,7 +568,9 @@ completeButton.addEventListener("click", () => {
     notesArea.placeholder = "Let your thoughts wander here... ♡";
     notesArea.setAttribute("aria-label", "Brain Dump notes");
     notesArea.rows = 9;
-    notesArea.value = savedNotes;
+    notesArea.value = savedNotes
+  ? savedNotes
+  : "♥ ";
 
     const saveStatus = document.createElement("p");
     saveStatus.className = "notes-save-status";
@@ -587,7 +589,18 @@ completeButton.addEventListener("click", () => {
       notesSection.appendChild(notesContainer);
     }
 
-    notesArea.addEventListener("input", () => {
+notesArea.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+
+    const start = notesArea.selectionStart;
+    const end = notesArea.selectionEnd;
+
+    notesArea.setRangeText("\n♥ ", start, end, "end");
+
+    notesArea.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+});
       try {
         localStorage.setItem(notesStorageKey, notesArea.value);
        syncToCloud();
