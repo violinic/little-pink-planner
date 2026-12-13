@@ -36,12 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
         placeholder="Write your task here..."
         required maxlength="150">
 
-      <label for="task-type">Task category</label>
-      <select id="task-type">
-        <option value="short">Short-term task</option>
-        <option value="long">Long-term goal</option>
-      </select>
-
       <div id="due-date-field">
         <label for="task-date">Due date</label>
         <input id="task-date" type="date">
@@ -58,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const form = document.getElementById("task-form");
   const titleInput = document.getElementById("task-title");
-  const typeInput = document.getElementById("task-type");
   const dateInput = document.getElementById("task-date");
   const dateField = document.getElementById("due-date-field");
   const formHeading = document.getElementById("form-heading");
@@ -88,18 +81,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("cancel-task").addEventListener("click", closeForm);
 
-  typeInput.addEventListener("change", () => {
-    dateField.hidden = typeInput.value === "long";
-  });
-
   form.addEventListener("submit", event => {
     event.preventDefault();
 
     const title = titleInput.value.trim();
     if (!title) return;
 
-    const type = typeInput.value;
-    const dueDate = type === "short" ? (dateInput.value || today) : "";
+const dueDate = dateInput.value;
+const type = dueDate ? "short" : "long";
 
     if (editingTaskId) {
       const task = tasks.find(task => task.id === editingTaskId);
@@ -129,9 +118,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function editTask(task) {
     editingTaskId = task.id;
     titleInput.value = task.title;
-    typeInput.value = task.type;
-    dateInput.value = task.dueDate || "";
-    dateField.hidden = task.type === "long";
+dateInput.value = task.dueDate || "";
+dateField.hidden = false;
 
     formHeading.textContent = "Edit your little task ♡";
     saveButton.textContent = "Save changes ♡";
@@ -173,15 +161,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const active = tasks.filter(task => !task.completed);
     const completed = tasks.filter(task => task.completed);
 
-    const todayTasks = active.filter(
-      task => task.type === "short" && task.dueDate <= today
-    );
+const cutoffDate = new Date();
+cutoffDate.setDate(cutoffDate.getDate() + 30);
+const cutoff = formatDateKey(cutoffDate);
 
-    const upcomingTasks = active.filter(
-      task => task.type === "short" && task.dueDate > today
-    );
+const todayTasks = active.filter(
+  task => task.dueDate && task.dueDate <= today
+);
 
-    const goals = active.filter(task => task.type === "long");
+const upcomingTasks = active.filter(
+  task => task.dueDate > today && task.dueDate <= cutoff
+);
+
+const goals = active.filter(
+  task => !task.dueDate || task.dueDate > cutoff
+);
 
     renderGroup(lists.today, todayTasks, "Nothing on today's list just yet. ♡");
     renderGroup(lists.upcoming, upcomingTasks, "No upcoming tasks. Enjoy the breathing room! ♡");
@@ -452,10 +446,9 @@ document.addEventListener("DOMContentLoaded", () => {
     addButton.textContent = "+ Add a task for this day";
 
     addButton.addEventListener("click", () => {
-      showButton.click();
-      typeInput.value = "short";
-      dateField.hidden = false;
-      dateInput.value = selectedDate;
+showButton.click();
+dateField.hidden = false;
+dateInput.value = selectedDate;
     });
 
     selectedDateTasks.appendChild(addButton);
