@@ -271,13 +271,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const formSection = document.createElement("section");
   formSection.className = "add-task-section";
 
-  formSection.innerHTML = `
-    <button type="button" id="show-task-form" class="add-task-button">
-      <span class="add-task-plus">+</span>
-      Add a task ♡
-    </button>
+<div class="task-button-row">
+  <button type="button" id="show-task-form" class="add-task-button">
+    <span class="add-task-plus">+</span>
+    Add a task
+  </button>
 
-    <form id="task-form" class="task-form" hidden>
+  <button type="button" id="quick-note-button" class="quick-note-button">
+    ♡ Quick Note
+  </button>
+</div>
+
+<form id="task-form" class="task-form" hidden>
       <label for="task-title">What would you like to remember?</label>
       <input id="task-title" type="text"
         placeholder="Write your task here..."
@@ -591,6 +596,21 @@ notesArea.value = savedNotes
       notesSection.appendChild(notesContainer);
     }
 
+const quickNoteButton = document.getElementById("quick-note-button");
+
+if (quickNoteButton) {
+  quickNoteButton.addEventListener("click", () => {
+    notesSection.scrollIntoView({ behavior: "smooth" });
+
+    setTimeout(() => {
+      notesArea.focus();
+      notesArea.setSelectionRange(
+        notesArea.value.length,
+        notesArea.value.length
+      );
+    }, 500);
+  });
+}
 
 notesArea.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
