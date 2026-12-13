@@ -376,7 +376,7 @@ dateField.hidden = false;
   // Delete a task
   function deleteTask(task) {
     const confirmed = confirm(
-      "Are you sure you want to permanently delete this task? ♡"
+      "Are you sure you want to delete this task?"
     );
 
     if (!confirmed) return;
