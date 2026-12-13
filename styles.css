@@ -196,7 +196,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 24px;
+  gap: 32px;
   width: 100%;
   margin: 16px auto;
 }
@@ -223,8 +223,8 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   background: linear-gradient(145deg, #fffafd, #f3dce4);
   border: 1px solid #efd4dd;
@@ -236,14 +236,14 @@ body {
 
 .action-icon.add-task-plus {
   color: #ffffff;
-  font-size: 29px;
+  font-size: 38px;
   font-weight: 400;
   line-height: 1;
 }
 
 .action-icon.quick-note-icon {
   color: #ffffff;
-  font-size: 19px;
+  font-size: 30px;
   line-height: 1;
 }
 
