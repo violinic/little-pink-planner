@@ -219,11 +219,11 @@ body {
 
 .task-button-row .quick-note-button {
   cursor: pointer;
-  background: #fffafd;
-  border-color: #f4dce3;
+  background: linear-gradient(145deg, #fffdfd, #fff0f4);
+  border-color: #f0d5df;
   color: #a66e80;
-  font-weight: 500;
-  box-shadow: 0 2px 5px rgba(166, 110, 128, 0.06);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(166, 110, 128, 0.08);
 }
 }
 
