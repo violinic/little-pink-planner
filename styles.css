@@ -1010,3 +1010,19 @@ body {
 #today-button:active {
   transform: scale(0.97);
 }
+
+.add-task-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #d99bad;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1;
+  margin-right: 8px;
+  vertical-align: middle;
+}
