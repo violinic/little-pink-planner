@@ -568,8 +568,8 @@ completeButton.addEventListener("click", () => {
     notesArea.placeholder = "Let your thoughts wander here... ♡";
     notesArea.setAttribute("aria-label", "Brain Dump notes");
     notesArea.rows = 9;
-    notesArea.value = savedNotes
-  ? savedNotes
+notesArea.value = savedNotes
+  ? (savedNotes.startsWith("♥ ") ? savedNotes : "♥ " + savedNotes)
   : "♥ ";
 
     const saveStatus = document.createElement("p");
