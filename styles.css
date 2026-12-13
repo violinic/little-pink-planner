@@ -1112,3 +1112,13 @@ body {
   vertical-align: middle;
   box-shadow: 0 2px 5px rgba(166, 110, 128, 0.06);
 }
+
+/* Final sizing for the large action circles */
+.task-button-row .action-icon {
+  width: 84px;
+  height: 84px;
+  min-width: 84px;
+  min-height: 84px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
