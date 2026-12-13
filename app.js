@@ -276,14 +276,14 @@ formSection.innerHTML = `
   <button type="button" id="show-task-form" class="action-button">
     <span class="action-icon add-task-plus">+</span>
     <span class="action-text">
-      <strong>Add a task ♡</strong>
+      <strong>Add a task</strong>
     </span>
   </button>
 
   <button type="button" id="quick-note-button" class="action-button">
     <span class="action-icon quick-note-icon">♥</span>
     <span class="action-text">
-      <strong>Quick note ♡</strong>
+      <strong>Quick note</strong>
     </span>
   </button>
 </div>
