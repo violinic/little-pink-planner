@@ -931,13 +931,22 @@ body {
   padding: 15px 10px;
 }
 
-/* Keep date input neatly inside the task form */
+/* Date picker styling */
 #task-date {
   display: block;
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  padding: 13px 8px;
+  padding: 13px 12px;
   box-sizing: border-box;
   font-size: 15px;
+  appearance: auto;
+  -webkit-appearance: auto;
+  color-scheme: light;
+}
+
+#task-date::-webkit-calendar-picker-indicator {
+  display: block;
+  cursor: pointer;
+  opacity: 0.7;
 }
