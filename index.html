@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fcecf1">
+  <meta name="description" content="My little pink personal planner.">
+  <title>Little Pink Planner ♡</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="welcome-header">
+      <div class="welcome-text">
+        <p class="eyebrow">A LITTLE SPACE JUST FOR YOU</p>
+        <h1>Little Pink Planner <span>♡</span></h1>
+        <p class="welcome-message">One little step at a time.</p>
+      </div>
+      <div class="mascot-placeholder" aria-label="Planner mascots">
+        ♡
+      </div>
+    </header>
+
+    <main>
+      <section class="greeting-card">
+        <p class="section-eyebrow">YOUR LITTLE CORNER</p>
+        <h2 id="current-date">Today is a new day ♡</h2>
+        <p>Take a breath. You've got this.</p>
+      </section>
+
+      <section class="progress-section">
+        <div class="progress-card">
+          <span class="stat-number" id="today-count">0</span>
+          <span class="stat-label">To do today</span>
+        </div>
+        <div class="progress-card">
+          <span class="stat-number" id="completed-count">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </section>
+
+      <section class="planner-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">YOUR DAILY LIST</p>
+            <h2>Today's Tasks</h2>
+          </div>
+          <span class="decorative-heart">♡</span>
+        </div>
+        <div id="today-preview" class="empty-state">
+          Your little list is waiting for you.
+        </div>
+      </section>
+
+      <section class="planner-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">LOOKING AHEAD</p>
+            <h2>Long-term Goals</h2>
+          </div>
+          <span class="decorative-heart">✿</span>
+        </div>
+        <div id="goals-preview" class="empty-state">
+          Big dreams start with little steps.
+        </div>
+      </section>
+
+      <section class="planner-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">A PLACE FOR YOUR THOUGHTS</p>
+            <h2>Brain Dump</h2>
+          </div>
+          <span class="decorative-heart">♡</span>
+        </div>
+        <div class="empty-state">
+          Your thoughts have a home here.
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      Made with a little love ♡
+    </footer>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
