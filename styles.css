@@ -608,6 +608,8 @@ body {
   color: #765b65;
   font-size: 13px;
   cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .calendar-day:hover {
@@ -761,4 +763,18 @@ body {
   -webkit-text-fill-color: #e05270 !important;
   font-size: 11px;
 }
+}
+
+/* Large heart behind calendar date */
+.calendar-day .calendar-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  font-size: 34px;
+  color: #f4b6c5 !important;
+  -webkit-text-fill-color: #f4b6c5 !important;
+  line-height: 1;
+  pointer-events: none;
 }
