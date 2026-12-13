@@ -228,7 +228,7 @@ background: transparent;
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #fffafd, #f3dce4);
+  background: linear-gradient(145deg, #fffafd, #fddce3);
   border: 1px solid #efd4dd;
   box-shadow:
     0 4px 10px rgba(166, 110, 128, 0.10),
@@ -237,14 +237,14 @@ background: transparent;
 }
 
 .task-button-row .action-icon.add-task-plus {
-  color: #d99bad;
+  color: #f5b9c1;
   font-size: 38px;
   font-weight: 400;
   line-height: 1;
 }
 
 .task-button-row .action-icon.quick-note-icon {
-  color: #d99bad;
+  color: #f5b9c1;
   font-size: 30px;
   line-height: 1;
 }
