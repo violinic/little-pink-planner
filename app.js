@@ -507,13 +507,28 @@ restoreButton.addEventListener("click", () => {
         completeButton.textContent = "♡";
         completeButton.setAttribute("aria-label", "Complete task");
 
-        completeButton.addEventListener("click", () => {
-          task.completed = true;
-          task.completedAt = new Date().toISOString();
-          saveTasks();
-          renderTasks();
-        });
+completeButton.addEventListener("click", () => {
+  const rect = completeButton.getBoundingClientRect();
 
+  ["♥", "♡", "♥"].forEach((symbol, index) => {
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent = symbol;
+
+    heart.style.left = `${rect.left + rect.width / 2 + (index - 1) * 14}px`;
+    heart.style.top = `${rect.top + rect.height / 2}px`;
+    heart.style.animationDelay = `${index * 100}ms`;
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1300);
+  });
+
+  task.completed = true;
+  task.completedAt = new Date().toISOString();
+  saveTasks();
+  renderTasks();
+});
         actions.append(editButton, completeButton);
       }
 
