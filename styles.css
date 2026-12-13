@@ -185,3 +185,138 @@ body {
     height: 68px;
   }
 }
+
+
+.add-task-section {
+  margin-bottom: 28px;
+}
+
+.add-task-button,
+.save-button {
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  padding: 16px;
+  background: #e9c1ce;
+  color: #805968;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.add-task-button:active,
+.save-button:active {
+  transform: scale(0.98);
+}
+
+.task-form {
+  background: #fffdfc;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  box-shadow: var(--shadow);
+}
+
+.task-form h2 {
+  color: var(--rose);
+  font-weight: normal;
+}
+
+.task-form label {
+  display: block;
+  margin: 15px 0 7px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--rose);
+}
+
+.task-form input,
+.task-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff8fa;
+  color: var(--brown);
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.save-button {
+  flex: 1;
+}
+
+.cancel-button {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+  color: var(--brown);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fffdfc;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.task-title {
+  overflow-wrap: anywhere;
+  color: var(--brown);
+  font-size: 15px;
+}
+
+.task-date {
+  color: #b18d98;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+}
+
+.task-action {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: #fff3f6;
+  color: var(--rose);
+  padding: 9px 12px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.empty-message {
+  background: #fffdfc;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  color: #b3949d;
+  font-size: 14px;
+  text-align: center;
+  font-style: italic;
+}
