@@ -352,6 +352,7 @@ main.prepend(formSection);
   showButton.addEventListener("click", () => {
     editingTaskId = null;
     form.reset();
+    formHeading.textContent = "What would you like to remember? ♡";
     saveButton.textContent = "Save task ♡";
     dateField.hidden = false;
     form.hidden = false;
