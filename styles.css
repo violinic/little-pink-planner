@@ -1208,7 +1208,7 @@ body {
   background-image: url("paws.png");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 80% auto;
+  background-size: 65% auto;
   z-index: -1;
   pointer-events: none;
 }
