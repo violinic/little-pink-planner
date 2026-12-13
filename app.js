@@ -141,7 +141,29 @@ document.addEventListener("DOMContentLoaded", () => {
     return await saveToCloud(userId);
   }
 
-  
+    // Expandable cloud options
+  const cloudOptions = document.createElement("div");
+  cloudOptions.className = "cloud-options";
+
+  const cloudToggle = document.createElement("button");
+  cloudToggle.type = "button";
+  cloudToggle.className = "cloud-options-toggle";
+  cloudToggle.innerHTML = '♡ Cloud options <span>⌄</span>';
+  cloudToggle.setAttribute("aria-expanded", "false");
+
+  const cloudButtons = document.createElement("div");
+  cloudButtons.className = "cloud-options-buttons";
+  cloudButtons.hidden = true;
+
+  cloudToggle.addEventListener("click", () => {
+    const isExpanded = cloudButtons.hidden;
+    cloudButtons.hidden = !isExpanded;
+    cloudToggle.setAttribute("aria-expanded", String(isExpanded));
+    cloudToggle.querySelector("span").textContent = isExpanded ? "⌃" : "⌄";
+  });
+
+  cloudOptions.append(cloudToggle, cloudButtons);
+  main.appendChild(cloudOptions);
 
     // Backup Vi Notes data
   const backupButton = document.createElement("button");
@@ -169,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
     URL.revokeObjectURL(link.href);
   });
 
-  main.appendChild(backupButton);
+  cloudButtons.appendChild(backupButton);
 
   
   // First-time cloud transfer from this device
@@ -227,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 
-  main.appendChild(transferButton);
+  cloudButtons.appendChild(transferButton);
 
   
   // Restore cloud data onto this device
@@ -263,7 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  main.appendChild(restoreButton);
+  cloudButtons.appendChild(restoreButton);
 
 
 
