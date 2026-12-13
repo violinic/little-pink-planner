@@ -767,11 +767,14 @@ dateInput.value = selectedDate;
     renderCalendar();
   });
 
-    document.getElementById("today-button")?.addEventListener("click", () => {
-    calendarDate = new Date();
-    selectedDate = new Date();
-    renderCalendar();
-  });
+document.getElementById("today-button")?.addEventListener("click", () => {
+  const now = new Date();
+
+  calendarDate = new Date(now.getFullYear(), now.getMonth(), 1);
+  selectedDate = formatDateKey(now);
+
+  renderCalendar();
+});
   
   // Set current date
   const dateElement = document.getElementById("current-date");
