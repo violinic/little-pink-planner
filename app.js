@@ -7,71 +7,10 @@ document.addEventListener("DOMContentLoaded", () => {
   try {
     tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
   } catch {
-      const actions = document.createElement("div");
-      actions.className = "task-actions";
-
-      if (isHistory) {
-        const restoreButton = document.createElement("button");
-        restoreButton.className = "task-action";
-        restoreButton.textContent = "Restore ↶";
-
-        restoreButton.addEventListener("click", () => {
-          task.completed = false;
-          saveTasks();
-          renderTasks();
-        });
-
-        actions.appendChild(restoreButton);
-      } else {
-        const editButton = document.createElement("button");
-        editButton.className = "task-edit-action";
-        editButton.textContent = "Edit";
-        editButton.setAttribute("aria-label", "Edit task");
-
-        editButton.addEventListener("click", () => {
-          editTask(task);
-        });
-
-        const completeButton = document.createElement("button");
-        completeButton.className = "task-action";
-        completeButton.textContent = "♡";
-        completeButton.setAttribute("aria-label", "Complete task");
-
-        completeButton.addEventListener("click", () => {
-          task.completed = true;
-          task.completedAt = new Date().toISOString();
-          saveTasks();
-          renderTasks();
-        });
-
-        actions.append(editButton, completeButton);
-      }
-
-      const deleteButton = document.createElement("button");
-      deleteButton.className = "task-delete-action";
-      deleteButton.textContent = "Delete";
-
-      deleteButton.addEventListener("click", () => {
-        const confirmed = confirm(
-          "Are you sure you want to permanently delete this task? ♡"
-        );
-
-        if (!confirmed) return;
-
-        tasks = tasks.filter(item => item.id !== task.id);
-        saveTasks();
-        renderTasks();
-      });
-
-      actions.appendChild(deleteButton);
-
-      card.append(info, actions);
-ac
     tasks = [];
   }
 
   const today = new Date().toLocaleDateString("en-CA");
-
   let editingTaskId = null;
 
   const saveTasks = () => {
@@ -93,13 +32,9 @@ ac
       <h2 id="form-heading">Add a little task ♡</h2>
 
       <label for="task-title">What would you like to remember?</label>
-      <input
-        id="task-title"
-        type="text"
+      <input id="task-title" type="text"
         placeholder="Write your task here..."
-        required
-        maxlength="150"
-      >
+        required maxlength="150">
 
       <label for="task-type">Task category</label>
       <select id="task-type">
@@ -164,9 +99,7 @@ ac
     if (!title) return;
 
     const type = typeInput.value;
-    const dueDate = type === "short"
-      ? (dateInput.value || today)
-      : "";
+    const dueDate = type === "short" ? (dateInput.value || today) : "";
 
     if (editingTaskId) {
       const task = tasks.find(task => task.id === editingTaskId);
@@ -192,24 +125,34 @@ ac
     renderTasks();
   });
 
-  // Open the form to edit an existing task
+  // Edit an existing task
   function editTask(task) {
     editingTaskId = task.id;
-
     titleInput.value = task.title;
     typeInput.value = task.type;
     dateInput.value = task.dueDate || "";
-
     dateField.hidden = task.type === "long";
 
     formHeading.textContent = "Edit your little task ♡";
     saveButton.textContent = "Save changes ♡";
-
     form.hidden = false;
     showButton.hidden = true;
 
     titleInput.focus();
     form.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // Delete a task
+  function deleteTask(task) {
+    const confirmed = confirm(
+      "Are you sure you want to permanently delete this task? ♡"
+    );
+
+    if (!confirmed) return;
+
+    tasks = tasks.filter(item => item.id !== task.id);
+    saveTasks();
+    renderTasks();
   }
 
   // Render task lists
@@ -267,22 +210,19 @@ ac
       const title = document.createElement("span");
       title.className = "task-title";
       title.textContent = task.title;
-
       info.appendChild(title);
 
       if (task.dueDate) {
         const date = document.createElement("small");
         date.className = "task-date";
-        date.textContent = new Date(
-          task.dueDate + "T12:00:00"
-        ).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric"
-        });
+        date.textContent = new Date(task.dueDate + "T12:00:00")
+          .toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
         info.appendChild(date);
       }
-
 
       const actions = document.createElement("div");
       actions.className = "task-actions";
@@ -303,11 +243,8 @@ ac
         const editButton = document.createElement("button");
         editButton.className = "task-edit-action";
         editButton.textContent = "Edit";
-        editButton.setAttribute("aria-label", "Edit task");
 
-        editButton.addEventListener("click", () => {
-          editTask(task);
-        });
+        editButton.addEventListener("click", () => editTask(task));
 
         const completeButton = document.createElement("button");
         completeButton.className = "task-action";
@@ -327,22 +264,13 @@ ac
       const deleteButton = document.createElement("button");
       deleteButton.className = "task-delete-action";
       deleteButton.textContent = "Delete";
-
-      deleteButton.addEventListener("click", () => {
-        const confirmed = confirm(
-          "Are you sure you want to permanently delete this task? ♡"
-        );
-
-        if (!confirmed) return;
-
-        tasks = tasks.filter(item => item.id !== task.id);
-        saveTasks();
-        renderTasks();
-      });
+      deleteButton.addEventListener("click", () => deleteTask(task));
 
       actions.appendChild(deleteButton);
-
       card.append(info, actions);
+      container.appendChild(card);
+    });
+  }
 
   // Set current date
   const dateElement = document.getElementById("current-date");
