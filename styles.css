@@ -223,8 +223,8 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 54px;
-  height: 54px;
+  width: 64x;
+  height: 64px;
   border-radius: 50%;
   background: #f4dce3;
   box-shadow: 0 2px 6px rgba(166, 110, 128, 0.08);
@@ -232,7 +232,7 @@ body {
 
 .action-icon.add-task-plus {
   color: #ffffff;
-  font-size: 25px;
+  font-size: 29px;
   font-weight: 400;
   line-height: 1;
 }
