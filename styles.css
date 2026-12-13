@@ -931,11 +931,13 @@ body {
   padding: 15px 10px;
 }
 
-/* Keep date input inside the task form */
+/* Keep date input neatly inside the task form */
 #task-date {
   display: block;
   width: 100%;
-  max-width: 100%;
   min-width: 0;
+  max-width: 100%;
+  padding: 13px 8px;
   box-sizing: border-box;
+  font-size: 15px;
 }
