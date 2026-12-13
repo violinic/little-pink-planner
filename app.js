@@ -25,6 +25,37 @@ document.addEventListener("DOMContentLoaded", () => {
     "sb_publishable_hNHmCUGziqklzuLWUfXgxw_JAU0gv8X"
   );
 
+  
+  // Save Vi Notes data to Supabase
+  async function saveToCloud(userId) {
+    const tasksToSave = JSON.parse(
+      localStorage.getItem("vi-notes-tasks") || "[]"
+    );
+
+    const notesToSave =
+      localStorage.getItem("vi-notes-brain-dump") || "";
+
+    const { error } = await supabaseClient
+      .from("vi_notes_data")
+      .upsert(
+        {
+          user_id: userId,
+          tasks: tasksToSave,
+          notes: notesToSave,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "user_id" }
+      );
+
+    if (error) {
+      console.error("Couldn't save Vi Notes to the cloud:", error);
+      return false;
+    }
+
+    return true;
+  }
+
+
     // Backup Vi Notes data
   const backupButton = document.createElement("button");
   backupButton.type = "button";
