@@ -509,11 +509,12 @@ if (lists.history) {
         const date = document.createElement("small");
         date.className = "task-date";
         date.textContent = new Date(task.dueDate + "T12:00:00")
-          .toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric"
-          });
+.toLocaleDateString("en-US", {
+  weekday: "long",
+  month: "short",
+  day: "numeric",
+  year: "numeric"
+}).replace(",", " ✿");
         info.appendChild(date);
       }
 
