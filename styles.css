@@ -369,3 +369,40 @@ body {
 .task-delete-action:active {
   transform: scale(0.97);
 }
+
+
+.brain-dump-container {
+  background: #fffdfc;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.brain-dump-input {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--brown);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.9;
+  padding: 8px;
+}
+
+.brain-dump-input::placeholder {
+  color: #c5a4ae;
+  font-style: italic;
+}
+
+.notes-save-status {
+  margin: 10px 8px 0;
+  color: #b18d98;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  text-align: right;
+}
