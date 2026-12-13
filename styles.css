@@ -931,8 +931,9 @@ body {
   padding: 15px 10px;
 }
 
-/* Date picker - prevent mobile overflow */
+/* Date picker - fit inside task form */
 #due-date-field {
+  display: block;
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -941,12 +942,13 @@ body {
 
 #task-date {
   display: block;
-  width: calc(100% - 12px);
-  margin: 0 auto;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
+  margin: 0;
   padding: 13px 8px;
   box-sizing: border-box;
-  font-size: 14px;
-  font-family: Arial, sans-serif;
+  -webkit-appearance: none;
+  appearance: none;
+  font-size: 15px;
 }
