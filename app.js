@@ -390,9 +390,9 @@ dateField.hidden = false;
   function renderTasks() {
     const lists = {
       today: document.getElementById("today-preview"),
-      upcoming: document.querySelector("#upcoming .empty-state"),
+      upcoming: document.querySelector("#upcoming .task-list, #upcoming .empty-state"),
       goals: document.getElementById("goals-preview"),
-      history: document.querySelector("#history .empty-state")
+      history: document.querySelector("#history .task-list, #history .empty-state")
     };
 
     Object.values(lists).forEach(list => {
