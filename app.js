@@ -760,11 +760,21 @@ dateInput.value = selectedDate;
     if (error) {
       authMessage.textContent = error.message;
     } else {
+      authMessage.textContent = "Signed in! Checking your cloud data... ♡";
+
       const { data } = await supabaseClient.auth.getSession();
-      currentUserId = data.session.user.id;
-      await restoreFromCloud(currentUserId);
-      document.getElementById("auth-section").style.display = "none";
-      authMessage.textContent = "You're signed in! ♡";
+      const userId = data.session.user.id;
+
+      const restored = await restoreFromCloud(userId);
+
+      if (restored) {
+        currentUserId = userId;
+        document.getElementById("auth-section").style.display = "none";
+        authMessage.textContent = "You're signed in! ♡";
+      } else {
+        authMessage.textContent = "You're signed in, but cloud data couldn't be loaded. Please try again. ♡";
+      }
+    }
     }
   });
 
