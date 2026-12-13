@@ -336,3 +336,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderTasks();
 });
+
+// Bottom navigation - active section indicator
+const navItems = document.querySelectorAll(".nav-item");
+
+const pageSections = document.querySelectorAll(
+  "#today, #upcoming, #goals, #notes, #history"
+);
+
+function updateActiveNavigation() {
+  let currentSection = "today";
+
+  const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+
+  pageSections.forEach((section) => {
+    if (section.offsetTop <= scrollPosition) {
+      currentSection = section.id;
+    }
+  });
+
+  navItems.forEach((item) => {
+    const isActive = item.getAttribute("href") === `#${currentSection}`;
+
+    item.classList.toggle("active", isActive);
+
+    if (isActive) {
+      item.setAttribute("aria-current", "location");
+    } else {
+      item.removeAttribute("aria-current");
+    }
+  });
+}
+
+navItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    const target = document.querySelector(item.getAttribute("href"));
+
+    if (target) {
+      navItems.forEach((navItem) => {
+        navItem.classList.remove("active");
+        navItem.removeAttribute("aria-current");
+      });
+
+      item.classList.add("active");
+      item.setAttribute("aria-current", "location");
+    }
+  });
+});
+
+window.addEventListener("scroll", updateActiveNavigation);
+window.addEventListener("load", updateActiveNavigation);
+
+updateActiveNavigation();
