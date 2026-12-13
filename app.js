@@ -279,7 +279,8 @@ formSection.innerHTML = `
     </button>
 
     <button type="button" id="quick-note-button" class="quick-note-button">
-      ♡ Quick Note
+      <span class="quick-note-icon">♥</span>
+Quick Note
     </button>
   </div>
 
