@@ -1129,7 +1129,7 @@ body {
   height: 76px;
   border-radius: 50%;
   background: linear-gradient(145deg, #fffafd, #fddce3);
-  border: 1px solid #efd4dd;
+  border: 1px solid #f1c3c8;
   box-shadow:
     0 4px 10px rgba(166, 110, 128, 0.10),
     inset 0 1px 3px rgba(255, 255, 255, 0.9);
