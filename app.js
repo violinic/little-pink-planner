@@ -396,6 +396,8 @@ dateField.hidden = false;
     };
 
     Object.values(lists).forEach(list => {
+      if (!list) return;
+
       list.replaceChildren();
       list.classList.remove("empty-state");
       list.classList.add("task-list");
