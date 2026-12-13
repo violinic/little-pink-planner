@@ -272,6 +272,56 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
+  // Brain Dump - automatic notes saving
+  const notesSection = document.getElementById("notes");
+
+  if (notesSection) {
+    const notesStorageKey = "vi-notes-brain-dump";
+
+    let savedNotes = "";
+
+    try {
+      savedNotes = localStorage.getItem(notesStorageKey) || "";
+    } catch {
+      savedNotes = "";
+    }
+
+    const notesArea = document.createElement("textarea");
+    notesArea.className = "brain-dump-input";
+    notesArea.placeholder = "Let your thoughts wander here... ♡";
+    notesArea.setAttribute("aria-label", "Brain Dump notes");
+    notesArea.rows = 9;
+    notesArea.value = savedNotes;
+
+    const saveStatus = document.createElement("p");
+    saveStatus.className = "notes-save-status";
+    saveStatus.textContent = "Your thoughts have a home here. ♡";
+
+    const notesContainer = document.createElement("div");
+    notesContainer.className = "brain-dump-container";
+
+    notesContainer.append(notesArea, saveStatus);
+
+    const notesPlaceholder = notesSection.querySelector(".empty-state");
+
+    if (notesPlaceholder) {
+      notesPlaceholder.replaceWith(notesContainer);
+    } else {
+      notesSection.appendChild(notesContainer);
+    }
+
+    notesArea.addEventListener("input", () => {
+      try {
+        localStorage.setItem(notesStorageKey, notesArea.value);
+        saveStatus.textContent = "Saved ♡";
+      } catch {
+        saveStatus.textContent = "Couldn't save notes. Please check your browser storage.";
+      }
+    });
+  }
+
+  
   // Set current date
   const dateElement = document.getElementById("current-date");
 
