@@ -191,6 +191,40 @@ body {
   margin-bottom: 28px;
 }
 
+/* Add task and quick note button layout */
+.task-button-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin: 12px auto;
+}
+
+.task-button-row .add-task-button,
+.task-button-row .quick-note-button {
+  flex: 1;
+  min-width: 0;
+  max-width: 170px;
+  margin: 0;
+  padding: 11px 8px;
+  border: 1px solid #f0d5df;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fffdfd, #fff0f4);
+  color: #a66e80;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(166, 110, 128, 0.08);
+}
+
+.task-button-row .quick-note-button {
+  cursor: pointer;
+}
+
+.task-button-row button:active {
+  transform: scale(0.97);
+}
+
 .add-task-button,
 .save-button {
   width: 100%;
