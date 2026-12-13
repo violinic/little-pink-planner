@@ -434,10 +434,13 @@ const goals = active.filter(
       renderGroup(lists.goals, goals, "Nothing on the horizon just yet. ♡");
     }
 
-    if (lists.history) {
-      renderGroup(lists.history, completed, "Your completed tasks will be here. ♡", true);
-    }
+if (lists.history) {
+  const recentCompleted = [...completed]
+    .sort((a, b) => new Date(b.completedAt || b.updatedAt || b.createdAt) - new Date(a.completedAt || a.updatedAt || a.createdAt))
+    .slice(0, 4);
 
+  renderGroup(lists.history, recentCompleted, "Your completed tasks will be here. ♡", true);
+}
     renderCalendar();
   }
   
