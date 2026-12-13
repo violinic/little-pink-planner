@@ -958,7 +958,8 @@ body {
 
 /* Make task action symbols easier to see */
 .task-edit-action,
-.task-delete-action {
+.task-delete-action,
+.restore-button {
   font-size: 20px;
   font-weight: 600;
   min-width: 38px;
