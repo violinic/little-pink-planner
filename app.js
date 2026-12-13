@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const saveTasks = () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    syncToCloud();
   };
 
     // Current signed-in user for cloud syncing
@@ -28,6 +29,22 @@ document.addEventListener("DOMContentLoaded", () => {
     "sb_publishable_hNHmCUGziqklzuLWUfXgxw_JAU0gv8X"
   );
 
+    // Automatically sync changes to the cloud
+  let cloudSyncTimer = null;
+
+  function syncToCloud() {
+    if (!currentUserId) return;
+
+    clearTimeout(cloudSyncTimer);
+
+    cloudSyncTimer = setTimeout(async () => {
+      const saved = await saveToCloud(currentUserId);
+
+      if (!saved) {
+        console.error("Your changes couldn't be synced to the cloud.");
+      }
+    }, 700);
+  }
   
   // Save Vi Notes data to Supabase
   async function saveToCloud(userId) {
@@ -90,6 +107,12 @@ document.addEventListener("DOMContentLoaded", () => {
     tasks = result.data.tasks || [];
     localStorage.setItem("vi-notes-tasks", JSON.stringify(tasks));
     localStorage.setItem("vi-notes-brain-dump", result.data.notes || "");
+    
+    const notesArea = document.querySelector(".brain-dump-input");
+
+    if (notesArea) {
+      notesArea.value = result.data.notes || "";
+    }
 
     renderTasks();
 
@@ -530,6 +553,7 @@ const goals = active.filter(
     notesArea.addEventListener("input", () => {
       try {
         localStorage.setItem(notesStorageKey, notesArea.value);
+       syncToCloud();
         saveStatus.textContent = "Saved ♡";
       } catch {
         saveStatus.textContent = "Couldn't save notes. Please check your browser storage.";
@@ -708,6 +732,7 @@ dateInput.value = selectedDate;
 
     if (data.session) {
       currentUserId = data.session.user.id;
+      await restoreFromCloud(currentUserId);
       document.getElementById("auth-section").style.display = "none";
     }
   }
@@ -737,6 +762,7 @@ dateInput.value = selectedDate;
     } else {
       const { data } = await supabaseClient.auth.getSession();
       currentUserId = data.session.user.id;
+      await restoreFromCloud(currentUserId);
       document.getElementById("auth-section").style.display = "none";
       authMessage.textContent = "You're signed in! ♡";
     }
