@@ -7,6 +7,66 @@ document.addEventListener("DOMContentLoaded", () => {
   try {
     tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
   } catch {
+      const actions = document.createElement("div");
+      actions.className = "task-actions";
+
+      if (isHistory) {
+        const restoreButton = document.createElement("button");
+        restoreButton.className = "task-action";
+        restoreButton.textContent = "Restore ↶";
+
+        restoreButton.addEventListener("click", () => {
+          task.completed = false;
+          saveTasks();
+          renderTasks();
+        });
+
+        actions.appendChild(restoreButton);
+      } else {
+        const editButton = document.createElement("button");
+        editButton.className = "task-edit-action";
+        editButton.textContent = "Edit";
+        editButton.setAttribute("aria-label", "Edit task");
+
+        editButton.addEventListener("click", () => {
+          editTask(task);
+        });
+
+        const completeButton = document.createElement("button");
+        completeButton.className = "task-action";
+        completeButton.textContent = "♡";
+        completeButton.setAttribute("aria-label", "Complete task");
+
+        completeButton.addEventListener("click", () => {
+          task.completed = true;
+          task.completedAt = new Date().toISOString();
+          saveTasks();
+          renderTasks();
+        });
+
+        actions.append(editButton, completeButton);
+      }
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "task-delete-action";
+      deleteButton.textContent = "Delete";
+
+      deleteButton.addEventListener("click", () => {
+        const confirmed = confirm(
+          "Are you sure you want to permanently delete this task? ♡"
+        );
+
+        if (!confirmed) return;
+
+        tasks = tasks.filter(item => item.id !== task.id);
+        saveTasks();
+        renderTasks();
+      });
+
+      actions.appendChild(deleteButton);
+
+      card.append(info, actions);
+ac
     tasks = [];
   }
 
@@ -223,6 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
         info.appendChild(date);
       }
 
+
       const actions = document.createElement("div");
       actions.className = "task-actions";
 
@@ -263,10 +324,25 @@ document.addEventListener("DOMContentLoaded", () => {
         actions.append(editButton, completeButton);
       }
 
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "task-delete-action";
+      deleteButton.textContent = "Delete";
+
+      deleteButton.addEventListener("click", () => {
+        const confirmed = confirm(
+          "Are you sure you want to permanently delete this task? ♡"
+        );
+
+        if (!confirmed) return;
+
+        tasks = tasks.filter(item => item.id !== task.id);
+        saveTasks();
+        renderTasks();
+      });
+
+      actions.appendChild(deleteButton);
+
       card.append(info, actions);
-      container.appendChild(card);
-    });
-  }
 
   // Set current date
   const dateElement = document.getElementById("current-date");
