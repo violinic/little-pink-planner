@@ -487,11 +487,12 @@ if (lists.history) {
         restoreButton.className = "task-action";
         restoreButton.textContent = "Restore ↶";
 
-        restoreButton.addEventListener("click", () => {
-          task.completed = false;
-          saveTasks();
-          renderTasks();
-        });
+restoreButton.addEventListener("click", () => {
+  task.completed = false;
+  delete task.completedAt;
+  saveTasks();
+  renderTasks();
+});
 
         actions.appendChild(restoreButton);
       } else {
