@@ -17,6 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
   };
 
+    // Current signed-in user for cloud syncing
+  let currentUserId = null;
+  
   const main = document.querySelector("main");
 
     // Supabase connection
@@ -704,6 +707,7 @@ dateInput.value = selectedDate;
     }
 
     if (data.session) {
+      currentUserId = data.session.user.id;
       document.getElementById("auth-section").style.display = "none";
     }
   }
@@ -731,6 +735,9 @@ dateInput.value = selectedDate;
     if (error) {
       authMessage.textContent = error.message;
     } else {
+      const { data } = await supabaseClient.auth.getSession();
+      currentUserId = data.session.user.id;
+      document.getElementById("auth-section").style.display = "none";
       authMessage.textContent = "You're signed in! ♡";
     }
   });
