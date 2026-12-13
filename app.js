@@ -704,7 +704,7 @@ dateInput.value = selectedDate;
     }
 
     if (data.session) {
-      authMessage.textContent = "You're signed in! ♡";
+      document.getElementById("auth-section").style.display = "none";
     }
   }
 
