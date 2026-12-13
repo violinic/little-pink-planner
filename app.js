@@ -19,6 +19,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const main = document.querySelector("main");
 
+    // Backup Vi Notes data
+  const backupButton = document.createElement("button");
+  backupButton.type = "button";
+  backupButton.textContent = "Download my backup ♡";
+  backupButton.className = "backup-button";
+
+  backupButton.addEventListener("click", () => {
+    const backup = {
+      tasks: JSON.parse(localStorage.getItem("vi-notes-tasks") || "[]"),
+      notes: localStorage.getItem("vi-notes-brain-dump") || "",
+      date: new Date().toISOString()
+    };
+
+    const file = new Blob(
+      [JSON.stringify(backup, null, 2)],
+      { type: "application/json" }
+    );
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "vi-notes-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+  });
+
+  main.appendChild(backupButton);
+
   // Add task form
   const formSection = document.createElement("section");
   formSection.className = "add-task-section";
