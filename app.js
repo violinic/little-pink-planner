@@ -318,7 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
   showButton.addEventListener("click", () => {
     editingTaskId = null;
     form.reset();
-    formHeading.textContent = "Add a little task ♡";
     saveButton.textContent = "Save task ♡";
     dateField.hidden = false;
     form.hidden = false;
