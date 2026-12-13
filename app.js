@@ -488,18 +488,10 @@ if (lists.history) {
         restoreButton.textContent = "Restore ↶";
 
 restoreButton.addEventListener("click", () => {
-  alert("Restore button clicked!");
-  alert("Task completed status before restore: " + task.completed);
-
-task.completed = false;
-alert("Task completed status after restore: " + task.completed);
-
-delete task.completedAt;
-saveTasks();
-alert("Task saved!");
-alert("Refreshing task lists!");
-
-renderTasks();
+  task.completed = false;
+  delete task.completedAt;
+  saveTasks();
+  renderTasks();
 });
 
         actions.appendChild(restoreButton);
