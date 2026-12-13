@@ -600,6 +600,8 @@ dateInput.value = selectedDate;
   const signupButton = document.getElementById("signup-button");
   const authMessage = document.getElementById("auth-message");
 
+    checkSignedInUser();
+
   authForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
