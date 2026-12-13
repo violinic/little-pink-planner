@@ -17,7 +17,9 @@
 
 html {
   scroll-behavior: smooth;
-  background: #fffafd;
+  background:
+    radial-gradient(ellipse at 10% 10%, #fffafd 0%, transparent 45%),
+    linear-gradient(180deg, #fff5f7 0%, #fcebf0 100%);
 }
 
 body {
