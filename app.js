@@ -187,9 +187,9 @@ document.addEventListener("DOMContentLoaded", () => {
     renderGroup(lists.upcoming, upcomingTasks, "No upcoming tasks. Enjoy the breathing room! ♡");
     renderGroup(lists.goals, goals, "Your dreams are waiting to be added. ♡");
     renderGroup(lists.history, completed, "Your completed tasks will be here. ♡", true);
+
+    renderCalendar();
   }
-  
-renderCalendar();
   
   function renderGroup(container, items, emptyMessage, isHistory = false) {
     if (items.length === 0) {
@@ -275,6 +275,155 @@ renderCalendar();
   }
 
 
+  // Monthly calendar
+  const calendarGrid = document.getElementById("calendar-grid");
+  const calendarMonth = document.getElementById("calendar-month");
+  const selectedDateTasks = document.getElementById("selected-date-tasks");
+  const previousMonthButton = document.getElementById("previous-month");
+  const nextMonthButton = document.getElementById("next-month");
+
+  let calendarDate = new Date();
+  let selectedDate = today;
+
+  function localDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  function renderCalendar() {
+    if (!calendarGrid) return;
+
+    calendarGrid.replaceChildren();
+
+    calendarMonth.textContent = calendarDate.toLocaleDateString("en-US", {
+      month: "long",
+      year: "numeric"
+    });
+
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(day => {
+      const heading = document.createElement("div");
+      heading.className = "calendar-weekday";
+      heading.textContent = day;
+      calendarGrid.appendChild(heading);
+    });
+
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement("div");
+      empty.className = "calendar-empty";
+      calendarGrid.appendChild(empty);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(year, month, day);
+      const dateKey = localDateKey(date);
+
+      const dayButton = document.createElement("button");
+      dayButton.type = "button";
+      dayButton.className = "calendar-day";
+      dayButton.textContent = day;
+      dayButton.setAttribute("aria-label", date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      }));
+
+      if (dateKey === today) {
+        dayButton.classList.add("is-today");
+      }
+
+      if (dateKey === selectedDate) {
+        dayButton.classList.add("is-selected");
+      }
+
+      const hasTasks = tasks.some(task =>
+        !task.completed &&
+        task.type === "short" &&
+        task.dueDate === dateKey
+      );
+
+      if (hasTasks) {
+        dayButton.classList.add("has-tasks");
+      }
+
+      dayButton.addEventListener("click", () => {
+        selectedDate = dateKey;
+        renderCalendar();
+      });
+
+      calendarGrid.appendChild(dayButton);
+    }
+
+    renderSelectedDateTasks();
+  }
+
+  function renderSelectedDateTasks() {
+    if (!selectedDateTasks) return;
+
+    selectedDateTasks.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.className = "selected-date-heading";
+    heading.textContent = new Date(selectedDate + "T12:00:00")
+      .toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+      });
+
+    selectedDateTasks.appendChild(heading);
+
+    const dayTasks = tasks.filter(task =>
+      !task.completed &&
+      task.type === "short" &&
+      task.dueDate === selectedDate
+    );
+
+    if (dayTasks.length === 0) {
+      const message = document.createElement("p");
+      message.className = "calendar-empty-message";
+      message.textContent = "Nothing planned for this day yet. ♡";
+      selectedDateTasks.appendChild(message);
+    } else {
+      dayTasks.forEach(task => {
+        const item = document.createElement("div");
+        item.className = "calendar-task";
+        item.textContent = "♡ " + task.title;
+        selectedDateTasks.appendChild(item);
+      });
+    }
+
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.className = "calendar-add-button";
+    addButton.textContent = "+ Add a task for this day";
+
+    addButton.addEventListener("click", () => {
+      showButton.click();
+      dateInput.value = selectedDate;
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      titleInput.focus();
+    });
+
+    selectedDateTasks.appendChild(addButton);
+  }
+
+  previousMonthButton.addEventListener("click", () => {
+    calendarDate.setMonth(calendarDate.getMonth() - 1);
+    renderCalendar();
+  });
+
+  nextMonthButton.addEventListener("click", () => {
+    calendarDate.setMonth(calendarDate.getMonth() + 1);
+    renderCalendar();
+  });
+  
   // Brain Dump - automatic notes saving
   const notesSection = document.getElementById("notes");
 
