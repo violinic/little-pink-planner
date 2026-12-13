@@ -246,10 +246,14 @@ body {
   line-height: 1;
 }
 
-.action-text strong {
-  font-size: 18px;
-  font-weight: 600;
+.task-button-row .action-text strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: #8f5d70;
+  letter-spacing: 0.2px;
   white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
 }
 
 .task-button-row .action-button:active {
