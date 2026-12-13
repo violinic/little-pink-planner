@@ -994,8 +994,10 @@ body {
 
 #today-button span {
   color: #d99bad;
-  font-size: 17px;
+  font-size: 19px;
+  font-weight: 900;
   line-height: 1;
+  -webkit-text-stroke: 0.5px #d99bad;
 }
 
 #today-button:hover {
