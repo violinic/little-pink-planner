@@ -266,28 +266,26 @@ document.addEventListener("DOMContentLoaded", () => {
   main.appendChild(restoreButton);
 
 
+
   // Add task form
   const formSection = document.createElement("section");
   formSection.className = "add-task-section";
 
-formSection.innerHTML = `
-  <button type="button" id="show-task-form" class="add-task-button">
-    <span class="add-task-plus">+</span>
-    Add a task ♡
-  </button>
-`;
+  formSection.innerHTML = `
+    <button type="button" id="show-task-form" class="add-task-button">
+      <span class="add-task-plus">+</span>
+      Add a task ♡
+    </button>
 
     <form id="task-form" class="task-form" hidden>
-
       <label for="task-title">What would you like to remember?</label>
       <input id="task-title" type="text"
         placeholder="Write your task here..."
         required maxlength="150">
 
-<div id="due-date-field">
-  <label for="task-date">When is it coming up?</label>
-  <input id="task-date" type="date">
-</div>
+      <div id="due-date-field">
+        <label for="task-date">When is it coming up?</label>
+        <input id="task-date" type="date">
       </div>
 
       <div class="form-buttons">
@@ -298,6 +296,7 @@ formSection.innerHTML = `
   `;
 
   main.prepend(formSection);
+
 
   const form = document.getElementById("task-form");
   const titleInput = document.getElementById("task-title");
