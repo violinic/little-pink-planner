@@ -955,3 +955,14 @@ body {
   font-size: 15px;
   line-height: normal;
 }
+
+/* Make task action symbols easier to see */
+.task-edit-action,
+.task-delete-action {
+  font-size: 20px;
+  font-weight: 600;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 6px 10px;
+  line-height: 1;
+}
