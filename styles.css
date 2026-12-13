@@ -930,3 +930,12 @@ body {
   margin: 12px 0;
   padding: 15px 10px;
 }
+
+/* Keep date input inside the task form */
+#task-date {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
