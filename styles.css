@@ -1215,6 +1215,6 @@ body {
 
 @media (min-width: 681px) {
   .task-button-row::before {
-    background-size: auto 280px;
+    background-size: auto 150px;
   }
 }
