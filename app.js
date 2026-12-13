@@ -311,8 +311,8 @@ formSection.innerHTML = `
 </div>
 
   <form id="task-form" class="task-form" hidden>
-<h2 id="form-heading">What would you like to remember? ♡</h2>
-<label for="task-title">Task</label>
+<h2 id="form-heading" hidden></h2>
+<label for="task-title">What would you like to remember?</label>
     <input id="task-title" type="text"
       placeholder="Write your task here..."
       required maxlength="150">
