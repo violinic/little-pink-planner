@@ -248,8 +248,8 @@ body {
 
 .task-button-row .action-text strong {
   display: block;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   color: #b78393;
   letter-spacing: 0.2px;
   white-space: nowrap;
