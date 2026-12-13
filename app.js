@@ -281,10 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <div id="due-date-field">
   <label for="task-date">When is it coming up?</label>
-  <div class="date-input-wrapper">
-    <input id="task-date" type="date">
-    <span class="date-calendar-icon">♡</span>
-  </div>
+  <input id="task-date" type="date">
 </div>
       </div>
 
