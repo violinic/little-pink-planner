@@ -778,3 +778,35 @@ body {
   line-height: 1;
   pointer-events: none;
 }
+
+/* Little floating hearts */
+.floating-heart {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  color: #e9a5b8;
+  font-size: 18px;
+  animation: floatHeart 900ms ease-out forwards;
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-65px) scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-heart {
+    animation: none;
+    display: none;
+  }
+}
