@@ -492,6 +492,8 @@ restoreButton.addEventListener("click", () => {
   alert("Task completed status before restore: " + task.completed);
 
   task.completed = false;
+  alert("Task completed status after restore: " + task.completed);
+
   delete task.completedAt;
   saveTasks();
   renderTasks();
