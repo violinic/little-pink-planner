@@ -537,7 +537,7 @@ completeButton.addEventListener("click", () => {
 
       const deleteButton = document.createElement("button");
       deleteButton.className = "task-delete-action";
-      deleteButton.textContent = "🗑";
+      deleteButton.textContent = "✕";
       deleteButton.setAttribute("aria-label", "Delete task");
       deleteButton.addEventListener("click", () => deleteTask(task));
 
