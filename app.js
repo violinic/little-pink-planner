@@ -775,7 +775,6 @@ dateInput.value = selectedDate;
         authMessage.textContent = "You're signed in, but cloud data couldn't be loaded. Please try again. ♡";
       }
     }
-    }
   });
 
   signupButton.addEventListener("click", async () => {
