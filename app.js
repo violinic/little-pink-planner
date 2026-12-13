@@ -499,7 +499,8 @@ restoreButton.addEventListener("click", () => {
       } else {
         const editButton = document.createElement("button");
         editButton.className = "task-edit-action";
-        editButton.textContent = "Edit";
+        editButton.textContent = "✎";
+        editButton.setAttribute("aria-label", "Edit task");
 
         editButton.addEventListener("click", () => editTask(task));
 
