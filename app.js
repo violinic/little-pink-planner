@@ -530,7 +530,8 @@ completeButton.addEventListener("click", () => {
   saveTasks();
   renderTasks();
 });
-        actions.append(editButton, completeButton);
+        actions.appendChild(completeButton);
+        actions.appendChild(editButton);
       }
 
       const deleteButton = document.createElement("button");
