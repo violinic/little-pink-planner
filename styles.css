@@ -931,52 +931,21 @@ body {
   padding: 15px 10px;
 }
 
-/* Date picker styling */
+/* Date picker - prevent mobile overflow */
+#due-date-field {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 #task-date {
   display: block;
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  padding: 13px 12px;
+  padding: 13px 8px;
   box-sizing: border-box;
-  font-size: 15px;
-  appearance: auto;
-  -webkit-appearance: auto;
-  color-scheme: light;
-}
-
-#task-date::-webkit-calendar-picker-indicator {
-  display: block;
-  cursor: pointer;
-  opacity: 0.7;
-}
-
-/* Date field contained neatly on mobile */
-.date-input-wrapper {
-  position: relative;
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-.date-input-wrapper #task-date {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 13px 40px 13px 12px;
-  font-size: 15px;
-}
-
-.date-calendar-icon {
-  position: absolute;
-  right: 13px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #c77d96;
-  font-size: 19px;
-  pointer-events: none;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
 }
