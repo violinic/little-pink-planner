@@ -1000,7 +1000,7 @@ body {
   font-weight: 900;
   line-height: 1;
   -webkit-text-stroke: 0.5px #d99bad;
-  transform: translateY(1px);
+  transform: translateY(-2px);
 }
 
 #today-button:hover {
