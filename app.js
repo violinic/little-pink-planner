@@ -612,7 +612,7 @@ notesArea.value = savedNotes
 
     const saveStatus = document.createElement("p");
     saveStatus.className = "notes-save-status";
-    saveStatus.textContent = "Let your thoughts bloom. ✿";
+    saveStatus.textContent = "Where little thoughts take root ✿";
 
     const notesContainer = document.createElement("div");
     notesContainer.className = "brain-dump-container";
